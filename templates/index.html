@@ -13,7 +13,7 @@
       <span class="brand-mark" aria-hidden="true">LC</span>
       <div>
         <strong data-i18n="brand_title">肝硬化临床分析</strong>
-        <span data-i18n="brand_subtitle">多重用药与营养不良风险</span>
+        <span data-i18n="brand_subtitle">多重用药、营养不良风险与衰弱</span>
       </div>
     </div>
     <nav class="tabs" data-i18n-aria="nav_label" aria-label="页面导航" role="tablist">
@@ -47,7 +47,7 @@
     <section class="page-head">
       <div>
         <p class="eyebrow" data-i18n="eyebrow_study">回顾性队列分析</p>
-        <h1 data-i18n="headline">多重用药与高营养不良风险的关系</h1>
+        <h1 data-i18n="headline">多重用药与高营养不良风险及衰弱的关系</h1>
         <p id="definitions" class="subtitle" data-i18n="definitions_loading">正在载入分析口径...</p>
       </div>
       <div class="status" id="connection-status"><span></span> <span data-i18n="status_ready">数据就绪</span></div>
@@ -63,17 +63,19 @@
         <article class="panel"><div class="panel-head"><h3 data-i18n="chart_medications">用药数量</h3><span id="p-medications"></span></div><div id="chart-medications" class="chart"></div></article>
         <article class="panel"><div class="panel-head"><h3 data-i18n="chart_polypharmacy">多重用药率</h3><span id="p-polypharmacy"></span></div><div id="chart-polypharmacy" class="chart"></div></article>
         <article class="panel"><div class="panel-head"><h3 data-i18n="chart_malnutrition">高营养不良风险率</h3><span id="p-malnutrition"></span></div><div id="chart-malnutrition" class="chart"></div></article>
+        <article class="panel"><div class="panel-head"><h3 data-i18n="chart_frailty">衰弱率</h3><span id="p-frailty"></span></div><div id="chart-frailty" class="chart"></div></article>
       </div>
       <div class="section-title"><div><p class="eyebrow" data-i18n="cohort_flow_eyebrow">样本流程</p><h2 data-i18n="cohort_flow_title">队列构建与完整性</h2></div></div>
       <div id="cohort-flow" class="flow-grid"></div>
     </section>
 
     <section id="comparison" class="view">
-      <div class="section-title"><div><p class="eyebrow" data-i18n="table_2">表 2</p><h2 data-i18n="table_2_title">按多重用药及营养风险分组的临床特征</h2></div></div>
+      <div class="section-title"><div><p class="eyebrow" data-i18n="table_2">表 2</p><h2 data-i18n="table_2_title">按多重用药、营养风险及衰弱分组的临床特征</h2></div></div>
       <div class="table-tools">
         <div class="segmented" role="tablist" data-i18n-aria="grouping_label" aria-label="分组方式">
           <button class="segment active" data-table="polypharmacy" role="tab" aria-selected="true" data-i18n="segment_polypharmacy">按多重用药分组</button>
           <button class="segment" data-table="malnutrition" role="tab" aria-selected="false" data-i18n="segment_malnutrition">按营养风险分组</button>
+          <button class="segment" data-table="frailty" role="tab" aria-selected="false" data-i18n="segment_frailty">按衰弱分组</button>
         </div>
         <label class="search-control"><span data-i18n="search_label">筛选指标</span><input id="table-search" type="search" data-i18n-placeholder="search_placeholder" placeholder="例如：MELD-Na" autocomplete="off"></label>
       </div>
@@ -83,7 +85,13 @@
     </section>
 
     <section id="model" class="view">
-      <div class="section-title"><div><p class="eyebrow" data-i18n="table_3">表 3</p><h2 data-i18n="table_3_title">高营养不良风险的 Logistic 回归</h2></div><p id="model-note"></p></div>
+      <div class="section-title"><div><p class="eyebrow" data-i18n="table_3">表 3</p><h2 id="model-title" data-i18n="table_3_title">多重用药与结局的 Logistic 回归</h2></div><p id="model-note"></p></div>
+      <div class="table-tools">
+        <div class="segmented" role="tablist" data-i18n-aria="outcome_label" aria-label="结局">
+          <button class="segment active" data-outcome="malnutrition" role="tab" aria-selected="true" data-i18n="segment_outcome_malnutrition">结局：高营养不良风险</button>
+          <button class="segment" data-outcome="frailty" role="tab" aria-selected="false" data-i18n="segment_outcome_frailty">结局：衰弱</button>
+        </div>
+      </div>
       <div class="model-layout">
         <article class="panel forest-panel"><div id="forest-plot" class="forest"></div></article>
         <aside class="interpretation">
@@ -91,11 +99,13 @@
           <div id="primary-estimate"></div>
           <div class="rule"></div>
           <h3 data-i18n="model_explanation_title">模型说明</h3>
-          <p data-i18n="model_explanation">结局变量为 RFH-NPT≥2；暴露变量为出院药物种类≥5。效应量为优势比（OR）及95%置信区间。</p>
+          <p data-i18n="model_explanation">模型1~5在同一完整病例样本上逐步调整年龄、性别、CCI、Child-Pugh分级和CRP。BMI、腹水与RFH-NPT条目重叠，病因可能与评分条目混杂，均不纳入回归。</p>
           <p id="complete-case-note"></p>
         </aside>
       </div>
       <div class="table-wrap compact"><table id="model-table"></table></div>
+      <h3 class="subtable-title" data-i18n="full_model_title">主模型（模型5）全部变量</h3>
+      <div class="table-wrap compact"><table id="full-model-table"></table></div>
     </section>
 
     <section id="quality" class="view">
@@ -104,12 +114,15 @@
       <div class="downloads">
         <div><h2 data-i18n="downloads_title">分析文件</h2><p data-i18n="downloads_note">输出均不包含姓名，药物复核表使用哈希化患者编号。</p></div>
         <div class="download-actions">
+          <a href="/downloads/整理后数据库.xlsx" data-i18n="dl_database">整理后数据库</a>
           <a href="/downloads/analysis_cohort_anonymized.csv" data-i18n="dl_cohort">分析数据</a>
           <a href="/downloads/medication_manual_review.csv" data-i18n="dl_review">药物复核表</a>
           <a href="/downloads/table_polypharmacy.csv" data-i18n="dl_poly">多重用药表</a>
           <a href="/downloads/table_malnutrition.csv" data-i18n="dl_mal">营养风险表</a>
+          <a href="/downloads/table_frailty.csv" data-i18n="dl_frailty">衰弱分组表</a>
           <a href="/downloads/logistic_regression.csv" data-i18n="dl_logistic">回归结果</a>
-          <a href="/downloads/comorbidity_extraction.csv" data-i18n="dl_comorbidity">合并症抽取表</a>
+          <a href="/downloads/logistic_full_model.csv" data-i18n="dl_full_model">主模型全部变量</a>
+          <a href="/downloads/comorbidity_extraction.csv" data-i18n="dl_comorbidity">CCI抽取表</a>
         </div>
       </div>
       <details class="method-warning"><summary data-i18n="warning_summary">解释边界与使用提示</summary><p data-i18n="warning_body">本研究为回顾性观察性分析，回归结果表示关联而非因果。药物数量由出院带药自由文本自动解析，低/中置信度记录应在论文定稿前人工核对。</p></details>

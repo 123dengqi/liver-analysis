@@ -28,8 +28,9 @@ def create_app() -> Flask:
     def downloads(filename: str):
         allowed = {
             "analysis_cohort_anonymized.csv", "medication_manual_review.csv",
-            "table_polypharmacy.csv", "table_malnutrition.csv", "logistic_regression.csv",
-            "comorbidity_extraction.csv",
+            "table_polypharmacy.csv", "table_malnutrition.csv", "table_frailty.csv",
+            "logistic_regression.csv", "logistic_full_model.csv", "comorbidity_extraction.csv",
+            "整理后数据库.xlsx",
         }
         if filename not in allowed:
             return jsonify({"error": "file not available"}), 404

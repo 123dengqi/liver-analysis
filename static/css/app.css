@@ -199,7 +199,7 @@ h3 { margin: 0; font-size: 14px; }
 .metric.amber .metric-value { color: var(--warning); }
 .section-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 32px 0 12px; }
 .section-title > p { margin: 0; color: var(--muted); font-size: 12px; }
-.chart-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 5px; }
 .panel-head { display: flex; justify-content: space-between; padding: 15px 17px 0; }
 .panel-head span { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
@@ -211,7 +211,7 @@ h3 { margin: 0; font-size: 14px; }
 .chart .bar { fill: var(--accent); transition: opacity .15s ease; }
 .chart .bar.alt { fill: #9a7241; }
 .chart .bar:hover { opacity: .78; }
-.flow-grid { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; }
+.flow-grid { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; }
 .flow-item { position: relative; min-height: 92px; padding: 16px 18px; border-right: 1px solid var(--line); }
 .flow-item:last-child { border-right: 0; }
 .flow-item:not(:last-child)::after {
@@ -274,6 +274,8 @@ td.significant { color: var(--danger); font-weight: 700; }
 .interpretation h3 { margin-top: 15px; }
 .rule { margin: 20px 0; height: 1px; background: var(--line); }
 .compact { max-height: 420px; margin-top: 12px; }
+.subtable-title { margin: 22px 0 0; font-size: 14px; }
+tr.row-divider td { border-top: 2px solid var(--line-strong); }
 
 .quality-grid { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; }
 .quality-item { min-height: 96px; padding: 15px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }

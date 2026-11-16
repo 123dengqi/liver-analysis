@@ -18,4 +18,5 @@ if __name__ == "__main__":
     print(f"样本量: {result['summary']['n']}")
     print(f"多重用药率: {result['summary']['polypharmacy_pct']}%")
     print(f"高营养不良风险率: {result['summary']['malnutrition_pct']}%")
+    print(f"衰弱率: {result['summary']['frailty_pct']}%")
     print(f"输出目录: {CONFIG.output_dir}")

@@ -19,8 +19,19 @@ def test_dashboard_english():
     assert response.status_code == 200
     payload = response.get_json()
     assert payload["meta"]["lang"] == "en"
-    assert "Polypharmacy" in payload["logistic"]["adjusted"][0]["term"]
+    assert "Polypharmacy" in payload["models"]["malnutrition"]["primary"]["term"]
     assert payload["meta"]["strategies"]["all"] == "All admissions (row-independent)"
+
+
+def test_models_follow_supervisor_specification():
+    app = create_app()
+    payload = app.test_client().get("/api/dashboard?strategy=all").get_json()
+    for key in ("malnutrition", "frailty"):
+        model = payload["models"][key]
+        terms = {row["term_key"] for row in model["full_terms"]}
+        assert terms == {"polypharmacy", "age", "sex_male", "cci", "child_pugh_B", "child_pugh_C", "crp_log2"}
+        assert len({row["n"] for row in model["nested"]}) == 1
+        assert model["sensitivity"]
 
 
 def test_invalid_strategy():

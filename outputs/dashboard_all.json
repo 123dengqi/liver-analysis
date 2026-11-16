@@ -9,88 +9,104 @@
     },
     "polypharmacy_definition": "出院药物种类≥5",
     "malnutrition_definition": "RFH-NPT≥2",
-    "severity_measure": "MELD-Na评分",
+    "frailty_definition": "衰弱指数≥0.07（衰弱前期+衰弱）",
+    "severity_measure": "Child-Pugh分级（A/B/C）",
     "analysis_unit_note": "每条住院记录作为独立分析单元；首次/末次策略每位患者仅保留一条记录。"
   },
   "summary": {
-    "n": 883,
-    "unique_patients": 646,
-    "polypharmacy_n": 533,
-    "polypharmacy_pct": 60.4,
-    "malnutrition_n": 451,
-    "malnutrition_pct": 51.1,
+    "n": 1076,
+    "unique_patients": 774,
+    "polypharmacy_n": 641,
+    "polypharmacy_pct": 59.6,
+    "malnutrition_n": 570,
+    "malnutrition_pct": 53.0,
+    "frailty_n": 695,
+    "frailty_pct": 65.1,
+    "frailty_available_n": 1067,
     "medication_median": 5.0,
-    "meld_na_median": 8.6,
-    "complete_case_n": 842
+    "cci_median": 1.0,
+    "child_pugh": {
+      "A": 279,
+      "B": 568,
+      "C": 180
+    },
+    "crp_available_n": 607,
+    "complete_case_n": 590,
+    "frailty_complete_case_n": 588
   },
   "age_groups": {
     "rows": [
       {
         "age_group": "<50",
-        "n": 96,
+        "n": 116,
         "medication_median": 4.0,
-        "polypharmacy_pct": 44.8,
-        "malnutrition_pct": 42.7
+        "polypharmacy_pct": 44.0,
+        "malnutrition_pct": 45.7,
+        "frailty_pct": 31.9
       },
       {
         "age_group": "50-59",
-        "n": 206,
+        "n": 235,
         "medication_median": 5.0,
-        "polypharmacy_pct": 59.7,
-        "malnutrition_pct": 51.5
+        "polypharmacy_pct": 60.0,
+        "malnutrition_pct": 52.3,
+        "frailty_pct": 51.1
       },
       {
         "age_group": "60-69",
-        "n": 359,
+        "n": 444,
         "medication_median": 5.0,
-        "polypharmacy_pct": 60.2,
-        "malnutrition_pct": 50.1
+        "polypharmacy_pct": 59.0,
+        "malnutrition_pct": 51.8,
+        "frailty_pct": 71.5
       },
       {
         "age_group": "≥70",
-        "n": 222,
-        "medication_median": 6.0,
-        "polypharmacy_pct": 68.0,
-        "malnutrition_pct": 55.9
+        "n": 281,
+        "medication_median": 5.0,
+        "polypharmacy_pct": 66.5,
+        "malnutrition_pct": 58.4,
+        "frailty_pct": 80.8
       }
     ],
     "p_values": {
       "medications": "<0.001",
-      "polypharmacy": "0.002",
-      "malnutrition": "0.183"
+      "polypharmacy": "<0.001",
+      "malnutrition": "0.110",
+      "frailty": "<0.001"
     }
   },
   "polypharmacy_table": [
     {
       "variable": "年龄，岁",
-      "overall": "64.0 (57.0-70.0)",
-      "group0": "63.0 (54.2-68.0)",
-      "group1": "65.0 (57.0-71.0)",
+      "overall": "64.5 (57.0-70.0)",
+      "group0": "64.0 (55.0-68.0)",
+      "group1": "65.0 (58.0-71.0)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
       "p_value": "<0.001"
     },
     {
       "variable": "男性",
-      "overall": "417 (47.2%)",
-      "group0": "181 (51.7%)",
-      "group1": "236 (44.3%)",
+      "overall": "528 (49.1%)",
+      "group0": "235 (54.0%)",
+      "group1": "293 (45.7%)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
-      "p_value": "0.030"
+      "p_value": "0.007"
     },
     {
-      "variable": "BMI，kg/m²",
-      "overall": "23.7 (20.9-27.1)",
-      "group0": "24.2 (21.5-27.3)",
-      "group1": "23.4 (20.6-27.0)",
+      "variable": "BMI，kg/m²（仅描述）",
+      "overall": "23.7 (21.0-27.1)",
+      "group0": "24.2 (21.5-27.2)",
+      "group1": "23.4 (20.7-27.0)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
-      "p_value": "0.009"
+      "p_value": "0.031"
     },
     {
       "variable": "用药数量，种",
-      "overall": "5.0 (4.0-7.0)",
+      "overall": "5.0 (3.0-7.0)",
       "group0": "3.0 (2.0-4.0)",
       "group1": "6.0 (5.0-8.0)",
       "group0_label": "非多重用药",
@@ -98,45 +114,135 @@
       "p_value": "<0.001"
     },
     {
-      "variable": "多重用药（≥5种）",
-      "overall": "533 (60.4%)",
-      "group0": "0 (0.0%)",
-      "group1": "533 (100.0%)",
-      "group0_label": "非多重用药",
-      "group1_label": "多重用药",
-      "p_value": "<0.001"
-    },
-    {
       "variable": "RFH-NPT评分",
       "overall": "2.0 (0.0-6.0)",
-      "group0": "1.0 (0.0-5.0)",
-      "group1": "2.0 (1.0-6.0)",
+      "group0": "1.0 (0.0-6.0)",
+      "group1": "3.0 (1.0-6.0)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
       "p_value": "<0.001"
     },
     {
       "variable": "高营养不良风险（RFH-NPT≥2）",
-      "overall": "451 (51.1%)",
-      "group0": "159 (45.4%)",
-      "group1": "292 (54.8%)",
+      "overall": "570 (53.0%)",
+      "group0": "206 (47.4%)",
+      "group1": "364 (56.8%)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
-      "p_value": "0.007"
+      "p_value": "0.002"
+    },
+    {
+      "variable": "衰弱指数",
+      "overall": "0.11 (0.06-0.24)",
+      "group0": "0.08 (0.04-0.17)",
+      "group1": "0.12 (0.07-0.29)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "衰弱（衰弱前期+衰弱）",
+      "overall": "695 (65.1%)",
+      "group0": "238 (55.1%)",
+      "group1": "457 (72.0%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "Charlson合并症指数（CCI）",
+      "overall": "1.0 (0.0-1.0)",
+      "group0": "1.0 (0.0-1.0)",
+      "group1": "1.0 (0.0-1.0)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": "0.259"
+    },
+    {
+      "variable": "CCI 0分",
+      "overall": "495 (46.7%)",
+      "group0": "207 (48.7%)",
+      "group1": "288 (45.3%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": "0.654"
+    },
+    {
+      "variable": "CCI 1分",
+      "overall": "332 (31.3%)",
+      "group0": "131 (30.8%)",
+      "group1": "201 (31.6%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": ""
+    },
+    {
+      "variable": "CCI 2分",
+      "overall": "138 (13.0%)",
+      "group0": "50 (11.8%)",
+      "group1": "88 (13.8%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": ""
+    },
+    {
+      "variable": "CCI ≥3分",
+      "overall": "96 (9.0%)",
+      "group0": "37 (8.7%)",
+      "group1": "59 (9.3%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": ""
+    },
+    {
+      "variable": "Child-Pugh A级",
+      "overall": "279 (27.2%)",
+      "group0": "167 (40.5%)",
+      "group1": "112 (18.2%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "Child-Pugh B级",
+      "overall": "568 (55.3%)",
+      "group0": "201 (48.8%)",
+      "group1": "367 (59.7%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": ""
+    },
+    {
+      "variable": "Child-Pugh C级",
+      "overall": "180 (17.5%)",
+      "group0": "44 (10.7%)",
+      "group1": "136 (22.1%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": ""
+    },
+    {
+      "variable": "CRP",
+      "overall": "0.8 (0.4-2.1)",
+      "group0": "0.6 (0.3-1.8)",
+      "group1": "0.9 (0.4-2.2)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": "0.010"
     },
     {
       "variable": "MELD-Na评分",
-      "overall": "8.6 (5.1-11.6)",
-      "group0": "8.1 (3.8-10.4)",
-      "group1": "9.1 (6.4-12.6)",
+      "overall": "8.6 (5.3-11.7)",
+      "group0": "8.3 (4.4-10.9)",
+      "group1": "9.1 (6.2-12.7)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
       "p_value": "<0.001"
     },
     {
       "variable": "白蛋白，g/L",
-      "overall": "30.0 (26.0-33.0)",
-      "group0": "32.0 (28.0-35.0)",
+      "overall": "29.5 (26.0-33.0)",
+      "group0": "31.0 (28.0-35.0)",
       "group1": "28.0 (25.0-32.0)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
@@ -144,510 +250,1156 @@
     },
     {
       "variable": "血红蛋白，g/L",
-      "overall": "89.0 (70.0-108.0)",
-      "group0": "87.5 (70.2-111.0)",
-      "group1": "90.0 (70.0-106.0)",
+      "overall": "89.0 (71.0-110.0)",
+      "group0": "88.0 (71.0-112.0)",
+      "group1": "91.0 (70.0-108.0)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
-      "p_value": "0.468"
+      "p_value": "0.616"
     },
     {
       "variable": "住院天数",
-      "overall": "11.0 (7.0-14.0)",
-      "group0": "9.0 (7.0-13.0)",
+      "overall": "11.0 (8.0-15.0)",
+      "group0": "10.0 (7.0-13.0)",
       "group1": "12.0 (8.0-15.0)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
       "p_value": "<0.001"
     },
     {
-      "variable": "病毒性病因",
-      "overall": "162 (18.3%)",
-      "group0": "79 (22.6%)",
-      "group1": "83 (15.6%)",
+      "variable": "病因：病毒性",
+      "overall": "203 (18.9%)",
+      "group0": "100 (23.0%)",
+      "group1": "103 (16.1%)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
-      "p_value": "0.009"
+      "p_value": "0.007"
     },
     {
-      "variable": "酒精性病因",
-      "overall": "174 (19.7%)",
-      "group0": "70 (20.0%)",
-      "group1": "104 (19.5%)",
+      "variable": "病因：酒精性",
+      "overall": "204 (19.0%)",
+      "group0": "89 (20.5%)",
+      "group1": "115 (17.9%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": ""
+    },
+    {
+      "variable": "病因：自身免疫性",
+      "overall": "149 (13.8%)",
+      "group0": "46 (10.6%)",
+      "group1": "103 (16.1%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": ""
+    },
+    {
+      "variable": "病因：胆汁淤积性",
+      "overall": "81 (7.5%)",
+      "group0": "29 (6.7%)",
+      "group1": "52 (8.1%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": ""
+    },
+    {
+      "variable": "病因：其他/混合/未分类",
+      "overall": "439 (40.8%)",
+      "group0": "171 (39.3%)",
+      "group1": "268 (41.8%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": ""
+    },
+    {
+      "variable": "腹水",
+      "overall": "633 (58.8%)",
+      "group0": "197 (45.3%)",
+      "group1": "436 (68.0%)",
+      "group0_label": "非多重用药",
+      "group1_label": "多重用药",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "静脉曲张",
+      "overall": "770 (71.6%)",
+      "group0": "310 (71.3%)",
+      "group1": "460 (71.8%)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
       "p_value": "0.859"
     },
     {
-      "variable": "腹水",
-      "overall": "515 (58.3%)",
-      "group0": "150 (42.9%)",
-      "group1": "365 (68.5%)",
-      "group0_label": "非多重用药",
-      "group1_label": "多重用药",
-      "p_value": "<0.001"
-    },
-    {
-      "variable": "静脉曲张",
-      "overall": "660 (74.7%)",
-      "group0": "267 (76.3%)",
-      "group1": "393 (73.7%)",
-      "group0_label": "非多重用药",
-      "group1_label": "多重用药",
-      "p_value": "0.393"
-    },
-    {
       "variable": "肝性脑病",
-      "overall": "88 (10.0%)",
-      "group0": "27 (7.7%)",
-      "group1": "61 (11.4%)",
+      "overall": "108 (10.0%)",
+      "group0": "39 (9.0%)",
+      "group1": "69 (10.8%)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
-      "p_value": "0.070"
+      "p_value": "0.335"
     },
     {
       "variable": "感染",
-      "overall": "97 (11.0%)",
-      "group0": "26 (7.4%)",
-      "group1": "71 (13.3%)",
+      "overall": "128 (11.9%)",
+      "group0": "39 (9.0%)",
+      "group1": "89 (13.9%)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
-      "p_value": "0.006"
+      "p_value": "0.014"
     },
     {
       "variable": "糖尿病",
-      "overall": "220 (24.9%)",
-      "group0": "90 (25.7%)",
-      "group1": "130 (24.4%)",
+      "overall": "274 (25.5%)",
+      "group0": "117 (26.9%)",
+      "group1": "157 (24.5%)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
-      "p_value": "0.656"
+      "p_value": "0.374"
     },
     {
       "variable": "高血压",
-      "overall": "253 (28.7%)",
-      "group0": "92 (26.3%)",
-      "group1": "161 (30.2%)",
+      "overall": "305 (28.3%)",
+      "group0": "117 (26.9%)",
+      "group1": "188 (29.3%)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
-      "p_value": "0.208"
+      "p_value": "0.385"
     },
     {
       "variable": "冠状动脉性心脏病",
-      "overall": "86 (9.7%)",
-      "group0": "22 (6.3%)",
-      "group1": "64 (12.0%)",
+      "overall": "106 (9.9%)",
+      "group0": "28 (6.4%)",
+      "group1": "78 (12.2%)",
       "group0_label": "非多重用药",
       "group1_label": "多重用药",
-      "p_value": "0.005"
+      "p_value": "0.002"
     }
   ],
   "malnutrition_table": [
     {
       "variable": "年龄，岁",
-      "overall": "64.0 (57.0-70.0)",
-      "group0": "63.0 (55.0-69.0)",
-      "group1": "65.0 (57.0-70.0)",
-      "group0_label": "低风险",
+      "overall": "64.5 (57.0-70.0)",
+      "group0": "64.0 (56.0-69.0)",
+      "group1": "65.0 (58.0-71.0)",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
-      "p_value": "0.012"
+      "p_value": "0.004"
     },
     {
       "variable": "男性",
-      "overall": "417 (47.2%)",
-      "group0": "156 (36.1%)",
-      "group1": "261 (57.9%)",
-      "group0_label": "低风险",
+      "overall": "528 (49.1%)",
+      "group0": "195 (38.5%)",
+      "group1": "333 (58.4%)",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
       "p_value": "<0.001"
     },
     {
-      "variable": "BMI，kg/m²",
-      "overall": "23.7 (20.9-27.1)",
-      "group0": "23.7 (21.3-27.1)",
-      "group1": "23.7 (20.6-27.1)",
-      "group0_label": "低风险",
+      "variable": "BMI，kg/m²（仅描述）",
+      "overall": "23.7 (21.0-27.1)",
+      "group0": "23.9 (21.5-27.2)",
+      "group1": "23.6 (20.7-27.0)",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
-      "p_value": "0.250"
+      "p_value": "0.101"
     },
     {
       "variable": "用药数量，种",
-      "overall": "5.0 (4.0-7.0)",
+      "overall": "5.0 (3.0-7.0)",
       "group0": "5.0 (3.0-6.0)",
       "group1": "5.0 (4.0-7.0)",
-      "group0_label": "低风险",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
       "p_value": "<0.001"
     },
     {
       "variable": "多重用药（≥5种）",
-      "overall": "533 (60.4%)",
-      "group0": "241 (55.8%)",
-      "group1": "292 (64.7%)",
-      "group0_label": "低风险",
+      "overall": "641 (59.6%)",
+      "group0": "277 (54.7%)",
+      "group1": "364 (63.9%)",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
-      "p_value": "0.007"
+      "p_value": "0.002"
     },
     {
       "variable": "RFH-NPT评分",
       "overall": "2.0 (0.0-6.0)",
-      "group0": "0.0 (0.0-1.0)",
+      "group0": "0.00 (0.00-1.00)",
       "group1": "5.0 (3.0-6.0)",
-      "group0_label": "低风险",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
       "p_value": "<0.001"
     },
     {
-      "variable": "高营养不良风险（RFH-NPT≥2）",
-      "overall": "451 (51.1%)",
-      "group0": "0 (0.0%)",
-      "group1": "451 (100.0%)",
-      "group0_label": "低风险",
+      "variable": "衰弱指数",
+      "overall": "0.11 (0.06-0.24)",
+      "group0": "0.08 (0.03-0.16)",
+      "group1": "0.14 (0.08-0.31)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "衰弱（衰弱前期+衰弱）",
+      "overall": "695 (65.1%)",
+      "group0": "268 (53.3%)",
+      "group1": "427 (75.7%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "Charlson合并症指数（CCI）",
+      "overall": "1.0 (0.0-1.0)",
+      "group0": "0.0 (0.0-1.0)",
+      "group1": "1.0 (0.0-2.0)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "CCI 0分",
+      "overall": "495 (46.7%)",
+      "group0": "259 (51.9%)",
+      "group1": "236 (42.0%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "CCI 1分",
+      "overall": "332 (31.3%)",
+      "group0": "156 (31.3%)",
+      "group1": "176 (31.3%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": ""
+    },
+    {
+      "variable": "CCI 2分",
+      "overall": "138 (13.0%)",
+      "group0": "52 (10.4%)",
+      "group1": "86 (15.3%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": ""
+    },
+    {
+      "variable": "CCI ≥3分",
+      "overall": "96 (9.0%)",
+      "group0": "32 (6.4%)",
+      "group1": "64 (11.4%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": ""
+    },
+    {
+      "variable": "Child-Pugh A级",
+      "overall": "279 (27.2%)",
+      "group0": "190 (39.4%)",
+      "group1": "89 (16.3%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "Child-Pugh B级",
+      "overall": "568 (55.3%)",
+      "group0": "244 (50.6%)",
+      "group1": "324 (59.4%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": ""
+    },
+    {
+      "variable": "Child-Pugh C级",
+      "overall": "180 (17.5%)",
+      "group0": "48 (10.0%)",
+      "group1": "132 (24.2%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": ""
+    },
+    {
+      "variable": "CRP",
+      "overall": "0.8 (0.4-2.1)",
+      "group0": "0.6 (0.3-1.6)",
+      "group1": "0.9 (0.5-2.4)",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
       "p_value": "<0.001"
     },
     {
       "variable": "MELD-Na评分",
-      "overall": "8.6 (5.1-11.6)",
-      "group0": "8.4 (5.4-10.7)",
-      "group1": "8.9 (5.0-12.7)",
-      "group0_label": "低风险",
+      "overall": "8.6 (5.3-11.7)",
+      "group0": "8.4 (5.3-10.8)",
+      "group1": "9.0 (5.1-12.9)",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
-      "p_value": "0.032"
+      "p_value": "0.005"
     },
     {
       "variable": "白蛋白，g/L",
-      "overall": "30.0 (26.0-33.0)",
-      "group0": "31.0 (28.0-35.0)",
+      "overall": "29.5 (26.0-33.0)",
+      "group0": "31.0 (27.5-35.0)",
       "group1": "28.0 (25.0-32.0)",
-      "group0_label": "低风险",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
       "p_value": "<0.001"
     },
     {
       "variable": "血红蛋白，g/L",
-      "overall": "89.0 (70.0-108.0)",
-      "group0": "88.0 (70.0-109.5)",
-      "group1": "90.0 (70.0-107.8)",
-      "group0_label": "低风险",
+      "overall": "89.0 (71.0-110.0)",
+      "group0": "88.0 (70.0-109.0)",
+      "group1": "91.0 (71.0-110.0)",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
-      "p_value": "0.845"
+      "p_value": "0.242"
     },
     {
       "variable": "住院天数",
-      "overall": "11.0 (7.0-14.0)",
+      "overall": "11.0 (8.0-15.0)",
       "group0": "10.0 (7.0-14.0)",
       "group1": "11.0 (8.0-15.0)",
-      "group0_label": "低风险",
-      "group1_label": "高风险",
-      "p_value": "0.013"
-    },
-    {
-      "variable": "病毒性病因",
-      "overall": "162 (18.3%)",
-      "group0": "108 (25.0%)",
-      "group1": "54 (12.0%)",
-      "group0_label": "低风险",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
       "p_value": "<0.001"
     },
     {
-      "variable": "酒精性病因",
-      "overall": "174 (19.7%)",
-      "group0": "31 (7.2%)",
-      "group1": "143 (31.7%)",
-      "group0_label": "低风险",
+      "variable": "病因：病毒性",
+      "overall": "203 (18.9%)",
+      "group0": "122 (24.1%)",
+      "group1": "81 (14.2%)",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
       "p_value": "<0.001"
+    },
+    {
+      "variable": "病因：酒精性",
+      "overall": "204 (19.0%)",
+      "group0": "36 (7.1%)",
+      "group1": "168 (29.5%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": ""
+    },
+    {
+      "variable": "病因：自身免疫性",
+      "overall": "149 (13.8%)",
+      "group0": "81 (16.0%)",
+      "group1": "68 (11.9%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": ""
+    },
+    {
+      "variable": "病因：胆汁淤积性",
+      "overall": "81 (7.5%)",
+      "group0": "53 (10.5%)",
+      "group1": "28 (4.9%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": ""
+    },
+    {
+      "variable": "病因：其他/混合/未分类",
+      "overall": "439 (40.8%)",
+      "group0": "214 (42.3%)",
+      "group1": "225 (39.5%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": ""
     },
     {
       "variable": "腹水",
-      "overall": "515 (58.3%)",
-      "group0": "186 (43.1%)",
-      "group1": "329 (72.9%)",
-      "group0_label": "低风险",
+      "overall": "633 (58.8%)",
+      "group0": "213 (42.1%)",
+      "group1": "420 (73.7%)",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
       "p_value": "<0.001"
     },
     {
       "variable": "静脉曲张",
-      "overall": "660 (74.7%)",
-      "group0": "333 (77.1%)",
-      "group1": "327 (72.5%)",
-      "group0_label": "低风险",
+      "overall": "770 (71.6%)",
+      "group0": "375 (74.1%)",
+      "group1": "395 (69.3%)",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
-      "p_value": "0.118"
+      "p_value": "0.081"
     },
     {
       "variable": "肝性脑病",
-      "overall": "88 (10.0%)",
-      "group0": "28 (6.5%)",
-      "group1": "60 (13.3%)",
-      "group0_label": "低风险",
+      "overall": "108 (10.0%)",
+      "group0": "37 (7.3%)",
+      "group1": "71 (12.5%)",
+      "group0_label": "低-中度风险",
       "group1_label": "高风险",
+      "p_value": "0.005"
+    },
+    {
+      "variable": "感染",
+      "overall": "128 (11.9%)",
+      "group0": "46 (9.1%)",
+      "group1": "82 (14.4%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": "0.007"
+    },
+    {
+      "variable": "糖尿病",
+      "overall": "274 (25.5%)",
+      "group0": "113 (22.3%)",
+      "group1": "161 (28.2%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": "0.026"
+    },
+    {
+      "variable": "高血压",
+      "overall": "305 (28.3%)",
+      "group0": "130 (25.7%)",
+      "group1": "175 (30.7%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": "0.069"
+    },
+    {
+      "variable": "冠状动脉性心脏病",
+      "overall": "106 (9.9%)",
+      "group0": "41 (8.1%)",
+      "group1": "65 (11.4%)",
+      "group0_label": "低-中度风险",
+      "group1_label": "高风险",
+      "p_value": "0.070"
+    }
+  ],
+  "frailty_table": [
+    {
+      "variable": "年龄，岁",
+      "overall": "64.0 (57.0-70.0)",
+      "group0": "59.0 (51.0-66.0)",
+      "group1": "67.0 (61.0-71.0)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "男性",
+      "overall": "522 (48.9%)",
+      "group0": "192 (51.6%)",
+      "group1": "330 (47.5%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "0.198"
+    },
+    {
+      "variable": "BMI，kg/m²（仅描述）",
+      "overall": "23.7 (21.0-27.1)",
+      "group0": "24.2 (21.7-27.0)",
+      "group1": "23.4 (20.7-27.1)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "0.014"
+    },
+    {
+      "variable": "用药数量，种",
+      "overall": "5.0 (3.0-7.0)",
+      "group0": "4.0 (3.0-6.0)",
+      "group1": "5.0 (4.0-7.0)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "多重用药（≥5种）",
+      "overall": "635 (59.5%)",
+      "group0": "178 (47.8%)",
+      "group1": "457 (65.8%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "RFH-NPT评分",
+      "overall": "2.0 (0.0-6.0)",
+      "group0": "1.0 (0.0-3.0)",
+      "group1": "3.0 (1.0-6.0)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "高营养不良风险（RFH-NPT≥2）",
+      "overall": "564 (52.9%)",
+      "group0": "137 (36.8%)",
+      "group1": "427 (61.4%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "衰弱指数",
+      "overall": "0.11 (0.06-0.24)",
+      "group0": "0.04 (0.01-0.06)",
+      "group1": "0.18 (0.11-0.32)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "Charlson合并症指数（CCI）",
+      "overall": "1.0 (0.0-1.0)",
+      "group0": "0.0 (0.0-1.0)",
+      "group1": "1.0 (0.0-2.0)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "CCI 0分",
+      "overall": "493 (46.9%)",
+      "group0": "233 (63.5%)",
+      "group1": "260 (38.0%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "CCI 1分",
+      "overall": "328 (31.2%)",
+      "group0": "87 (23.7%)",
+      "group1": "241 (35.2%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": ""
+    },
+    {
+      "variable": "CCI 2分",
+      "overall": "138 (13.1%)",
+      "group0": "28 (7.6%)",
+      "group1": "110 (16.1%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": ""
+    },
+    {
+      "variable": "CCI ≥3分",
+      "overall": "93 (8.8%)",
+      "group0": "19 (5.2%)",
+      "group1": "74 (10.8%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": ""
+    },
+    {
+      "variable": "Child-Pugh A级",
+      "overall": "277 (27.1%)",
+      "group0": "127 (35.4%)",
+      "group1": "150 (22.6%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "Child-Pugh B级",
+      "overall": "568 (55.6%)",
+      "group0": "180 (50.1%)",
+      "group1": "388 (58.5%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": ""
+    },
+    {
+      "variable": "Child-Pugh C级",
+      "overall": "177 (17.3%)",
+      "group0": "52 (14.5%)",
+      "group1": "125 (18.9%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": ""
+    },
+    {
+      "variable": "CRP",
+      "overall": "0.8 (0.4-2.1)",
+      "group0": "0.6 (0.3-1.4)",
+      "group1": "1.0 (0.4-2.4)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "MELD-Na评分",
+      "overall": "8.6 (5.3-11.7)",
+      "group0": "8.4 (4.3-10.8)",
+      "group1": "8.9 (5.9-12.7)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "0.002"
+    },
+    {
+      "variable": "白蛋白，g/L",
+      "overall": "30.0 (26.0-33.0)",
+      "group0": "31.0 (27.0-35.0)",
+      "group1": "29.0 (25.0-32.0)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "血红蛋白，g/L",
+      "overall": "89.0 (71.0-110.0)",
+      "group0": "91.0 (72.0-113.0)",
+      "group1": "89.0 (70.0-108.0)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "0.025"
+    },
+    {
+      "variable": "住院天数",
+      "overall": "11.0 (8.0-14.5)",
+      "group0": "10.0 (7.0-14.0)",
+      "group1": "11.0 (8.0-15.0)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "0.038"
+    },
+    {
+      "variable": "病因：病毒性",
+      "overall": "202 (18.9%)",
+      "group0": "93 (25.0%)",
+      "group1": "109 (15.7%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "病因：酒精性",
+      "overall": "202 (18.9%)",
+      "group0": "55 (14.8%)",
+      "group1": "147 (21.2%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": ""
+    },
+    {
+      "variable": "病因：自身免疫性",
+      "overall": "148 (13.9%)",
+      "group0": "34 (9.1%)",
+      "group1": "114 (16.4%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": ""
+    },
+    {
+      "variable": "病因：胆汁淤积性",
+      "overall": "81 (7.6%)",
+      "group0": "32 (8.6%)",
+      "group1": "49 (7.1%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": ""
+    },
+    {
+      "variable": "病因：其他/混合/未分类",
+      "overall": "434 (40.7%)",
+      "group0": "158 (42.5%)",
+      "group1": "276 (39.7%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": ""
+    },
+    {
+      "variable": "腹水",
+      "overall": "628 (58.9%)",
+      "group0": "190 (51.1%)",
+      "group1": "438 (63.0%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "静脉曲张",
+      "overall": "765 (71.7%)",
+      "group0": "291 (78.2%)",
+      "group1": "474 (68.2%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
+    },
+    {
+      "variable": "肝性脑病",
+      "overall": "106 (9.9%)",
+      "group0": "21 (5.6%)",
+      "group1": "85 (12.2%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
       "p_value": "<0.001"
     },
     {
       "variable": "感染",
-      "overall": "97 (11.0%)",
-      "group0": "37 (8.6%)",
-      "group1": "60 (13.3%)",
-      "group0_label": "低风险",
-      "group1_label": "高风险",
-      "p_value": "0.024"
+      "overall": "127 (11.9%)",
+      "group0": "23 (6.2%)",
+      "group1": "104 (15.0%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
     },
     {
       "variable": "糖尿病",
-      "overall": "220 (24.9%)",
-      "group0": "97 (22.5%)",
-      "group1": "123 (27.3%)",
-      "group0_label": "低风险",
-      "group1_label": "高风险",
-      "p_value": "0.098"
+      "overall": "271 (25.4%)",
+      "group0": "48 (12.9%)",
+      "group1": "223 (32.1%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
     },
     {
       "variable": "高血压",
-      "overall": "253 (28.7%)",
-      "group0": "112 (25.9%)",
-      "group1": "141 (31.3%)",
-      "group0_label": "低风险",
-      "group1_label": "高风险",
-      "p_value": "0.079"
+      "overall": "303 (28.4%)",
+      "group0": "69 (18.5%)",
+      "group1": "234 (33.7%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
     },
     {
       "variable": "冠状动脉性心脏病",
-      "overall": "86 (9.7%)",
-      "group0": "35 (8.1%)",
-      "group1": "51 (11.3%)",
-      "group0_label": "低风险",
-      "group1_label": "高风险",
-      "p_value": "0.108"
+      "overall": "104 (9.7%)",
+      "group0": "8 (2.2%)",
+      "group1": "96 (13.8%)",
+      "group0_label": "非衰弱",
+      "group1_label": "衰弱",
+      "p_value": "<0.001"
     }
   ],
-  "logistic": {
-    "unadjusted": [
-      {
-        "model": "未调整",
+  "models": {
+    "malnutrition": {
+      "outcome": "malnutrition",
+      "outcome_label": "高营养不良风险（RFH-NPT≥2）",
+      "nested": [
+        {
+          "model": "模型1：未调整",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.705,
+          "ci_low": 1.217,
+          "ci_high": 2.388,
+          "p_value": "0.002",
+          "n": 590,
+          "events": 339
+        },
+        {
+          "model": "模型2：调整年龄、性别",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.687,
+          "ci_low": 1.18,
+          "ci_high": 2.411,
+          "p_value": "0.004",
+          "n": 590,
+          "events": 339
+        },
+        {
+          "model": "模型3：模型2+CCI",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.706,
+          "ci_low": 1.19,
+          "ci_high": 2.446,
+          "p_value": "0.004",
+          "n": 590,
+          "events": 339
+        },
+        {
+          "model": "模型4：模型3+Child-Pugh分级",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.371,
+          "ci_low": 0.937,
+          "ci_high": 2.006,
+          "p_value": "0.104",
+          "n": 590,
+          "events": 339
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.377,
+          "ci_low": 0.94,
+          "ci_high": 2.015,
+          "p_value": "0.100",
+          "n": 590,
+          "events": 339
+        }
+      ],
+      "sensitivity": [
+        {
+          "model": "敏感性：CRP多重插补（m=20）",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.124,
+          "ci_low": 0.848,
+          "ci_high": 1.49,
+          "p_value": "0.415",
+          "n": 1025,
+          "events": 543
+        },
+        {
+          "model": "敏感性：排除红色标记记录（肝癌/非肝硬化，CRP多重插补 m=20）",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.148,
+          "ci_low": 0.864,
+          "ci_high": 1.524,
+          "p_value": "0.341",
+          "n": 1016,
+          "events": 539
+        },
+        {
+          "model": "敏感性：不调整CRP（扩大样本）",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.121,
+          "ci_low": 0.846,
+          "ci_high": 1.485,
+          "p_value": "0.425",
+          "n": 1025,
+          "events": 543
+        }
+      ],
+      "full_terms": [
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.377,
+          "ci_low": 0.94,
+          "ci_high": 2.015,
+          "p_value": "0.100",
+          "n": 590,
+          "events": 339
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "年龄（每增加1岁）",
+          "term_key": "age",
+          "or": 1.026,
+          "ci_low": 1.007,
+          "ci_high": 1.045,
+          "p_value": "0.006",
+          "n": 590,
+          "events": 339
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "男性",
+          "term_key": "sex_male",
+          "or": 3.287,
+          "ci_low": 2.234,
+          "ci_high": 4.835,
+          "p_value": "<0.001",
+          "n": 590,
+          "events": 339
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "CCI（每增加1分）",
+          "term_key": "cci",
+          "or": 1.279,
+          "ci_low": 1.081,
+          "ci_high": 1.512,
+          "p_value": "0.004",
+          "n": 590,
+          "events": 339
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "CRP（每升高1倍）",
+          "term_key": "crp_log2",
+          "or": 0.977,
+          "ci_low": 0.88,
+          "ci_high": 1.085,
+          "p_value": "0.665",
+          "n": 590,
+          "events": 339
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "Child-Pugh B级（vs A级）",
+          "term_key": "child_pugh_B",
+          "or": 2.071,
+          "ci_low": 1.323,
+          "ci_high": 3.241,
+          "p_value": "0.001",
+          "n": 590,
+          "events": 339
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "Child-Pugh C级（vs A级）",
+          "term_key": "child_pugh_C",
+          "or": 7.274,
+          "ci_low": 3.706,
+          "ci_high": 14.278,
+          "p_value": "<0.001",
+          "n": 590,
+          "events": 339
+        }
+      ],
+      "primary": {
+        "model": "模型5（主模型）：模型4+CRP",
         "term": "多重用药（≥5种）",
         "term_key": "polypharmacy",
-        "or": 1.455,
-        "ci_low": 1.11,
-        "ci_high": 1.908,
-        "p_value": "0.007",
-        "n": 883
-      }
-    ],
-    "adjusted": [
-      {
-        "model": "多变量调整",
+        "or": 1.377,
+        "ci_low": 0.94,
+        "ci_high": 2.015,
+        "p_value": "0.100",
+        "n": 590,
+        "events": 339
+      },
+      "primary_n": 590,
+      "primary_events": 339,
+      "adjustment": "主模型调整年龄、性别、CCI、Child-Pugh分级和CRP；BMI、腹水、病因不纳入",
+      "variance_estimator": "常规模型标准误",
+      "status": "ok"
+    },
+    "frailty": {
+      "outcome": "frailty",
+      "outcome_label": "衰弱（衰弱前期+衰弱）",
+      "nested": [
+        {
+          "model": "模型1：未调整",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 2.726,
+          "ci_low": 1.907,
+          "ci_high": 3.896,
+          "p_value": "<0.001",
+          "n": 588,
+          "events": 399
+        },
+        {
+          "model": "模型2：调整年龄、性别",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 2.426,
+          "ci_low": 1.67,
+          "ci_high": 3.525,
+          "p_value": "<0.001",
+          "n": 588,
+          "events": 399
+        },
+        {
+          "model": "模型3：模型2+CCI",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 2.465,
+          "ci_low": 1.689,
+          "ci_high": 3.597,
+          "p_value": "<0.001",
+          "n": 588,
+          "events": 399
+        },
+        {
+          "model": "模型4：模型3+Child-Pugh分级",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 2.31,
+          "ci_low": 1.566,
+          "ci_high": 3.406,
+          "p_value": "<0.001",
+          "n": 588,
+          "events": 399
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 2.307,
+          "ci_low": 1.562,
+          "ci_high": 3.409,
+          "p_value": "<0.001",
+          "n": 588,
+          "events": 399
+        }
+      ],
+      "sensitivity": [
+        {
+          "model": "敏感性：CRP多重插补（m=20）",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.839,
+          "ci_low": 1.366,
+          "ci_high": 2.475,
+          "p_value": "<0.001",
+          "n": 1020,
+          "events": 662
+        },
+        {
+          "model": "敏感性：排除红色标记记录（肝癌/非肝硬化，CRP多重插补 m=20）",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.832,
+          "ci_low": 1.359,
+          "ci_high": 2.471,
+          "p_value": "<0.001",
+          "n": 1011,
+          "events": 658
+        },
+        {
+          "model": "敏感性：不调整CRP（扩大样本）",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 1.84,
+          "ci_low": 1.37,
+          "ci_high": 2.471,
+          "p_value": "<0.001",
+          "n": 1020,
+          "events": 662
+        },
+        {
+          "model": "敏感性：衰弱指数剔除“服药数量”条目",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 2.396,
+          "ci_low": 1.54,
+          "ci_high": 3.728,
+          "p_value": "<0.001",
+          "n": 525,
+          "events": 394
+        }
+      ],
+      "full_terms": [
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "多重用药（≥5种）",
+          "term_key": "polypharmacy",
+          "or": 2.307,
+          "ci_low": 1.562,
+          "ci_high": 3.409,
+          "p_value": "<0.001",
+          "n": 588,
+          "events": 399
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "年龄（每增加1岁）",
+          "term_key": "age",
+          "or": 1.056,
+          "ci_low": 1.036,
+          "ci_high": 1.077,
+          "p_value": "<0.001",
+          "n": 588,
+          "events": 399
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "男性",
+          "term_key": "sex_male",
+          "or": 1.084,
+          "ci_low": 0.732,
+          "ci_high": 1.608,
+          "p_value": "0.686",
+          "n": 588,
+          "events": 399
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "CCI（每增加1分）",
+          "term_key": "cci",
+          "or": 1.367,
+          "ci_low": 1.117,
+          "ci_high": 1.673,
+          "p_value": "0.002",
+          "n": 588,
+          "events": 399
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "CRP（每升高1倍）",
+          "term_key": "crp_log2",
+          "or": 1.112,
+          "ci_low": 0.994,
+          "ci_high": 1.244,
+          "p_value": "0.065",
+          "n": 588,
+          "events": 399
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "Child-Pugh B级（vs A级）",
+          "term_key": "child_pugh_B",
+          "or": 1.023,
+          "ci_low": 0.643,
+          "ci_high": 1.629,
+          "p_value": "0.923",
+          "n": 588,
+          "events": 399
+        },
+        {
+          "model": "模型5（主模型）：模型4+CRP",
+          "term": "Child-Pugh C级（vs A级）",
+          "term_key": "child_pugh_C",
+          "or": 1.415,
+          "ci_low": 0.735,
+          "ci_high": 2.723,
+          "p_value": "0.299",
+          "n": 588,
+          "events": 399
+        }
+      ],
+      "primary": {
+        "model": "模型5（主模型）：模型4+CRP",
         "term": "多重用药（≥5种）",
         "term_key": "polypharmacy",
-        "or": 1.04,
-        "ci_low": 0.745,
-        "ci_high": 1.45,
-        "p_value": "0.819",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "年龄（每增加1岁）",
-        "term_key": "age",
-        "or": 1.025,
-        "ci_low": 1.009,
-        "ci_high": 1.042,
-        "p_value": "0.002",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "男性",
-        "term_key": "sex_male",
-        "or": 1.758,
-        "ci_low": 1.216,
-        "ci_high": 2.543,
-        "p_value": "0.003",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "BMI（每增加1 kg/m²）",
-        "term_key": "bmi",
-        "or": 0.977,
-        "ci_low": 0.944,
-        "ci_high": 1.011,
-        "p_value": "0.182",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "MELD-Na（每增加1分）",
-        "term_key": "meld_na",
-        "or": 1.048,
-        "ci_low": 1.016,
-        "ci_high": 1.082,
-        "p_value": "0.003",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "腹水",
-        "term_key": "ascites",
-        "or": 3.397,
-        "ci_low": 2.436,
-        "ci_high": 4.738,
+        "or": 2.307,
+        "ci_low": 1.562,
+        "ci_high": 3.409,
         "p_value": "<0.001",
-        "n": 842
+        "n": 588,
+        "events": 399
       },
-      {
-        "model": "多变量调整",
-        "term": "静脉曲张",
-        "term_key": "varices",
-        "or": 0.897,
-        "ci_low": 0.619,
-        "ci_high": 1.301,
-        "p_value": "0.567",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "肝性脑病",
-        "term_key": "hepatic_encephalopathy",
-        "or": 1.171,
-        "ci_low": 0.648,
-        "ci_high": 2.117,
-        "p_value": "0.601",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "感染",
-        "term_key": "infection",
-        "or": 1.008,
-        "ci_low": 0.609,
-        "ci_high": 1.669,
-        "p_value": "0.975",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "糖尿病",
-        "term_key": "diabetes",
-        "or": 1.315,
-        "ci_low": 0.899,
-        "ci_high": 1.925,
-        "p_value": "0.159",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "高血压",
-        "term_key": "hypertension",
-        "or": 1.032,
-        "ci_low": 0.706,
-        "ci_high": 1.509,
-        "p_value": "0.869",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "冠状动脉性心脏病",
-        "term_key": "coronary_heart_disease",
-        "or": 1.037,
-        "ci_low": 0.604,
-        "ci_high": 1.779,
-        "p_value": "0.896",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "病因：未分类",
-        "term_key": "etiology_未分类",
-        "or": 1.164,
-        "ci_low": 0.638,
-        "ci_high": 2.122,
-        "p_value": "0.621",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "病因：混合病因",
-        "term_key": "etiology_混合病因",
-        "or": 2.289,
-        "ci_low": 1.236,
-        "ci_high": 4.24,
-        "p_value": "0.008",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "病因：病毒性",
-        "term_key": "etiology_病毒性",
-        "or": 0.567,
-        "ci_low": 0.348,
-        "ci_high": 0.923,
-        "p_value": "0.023",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "病因：胆汁淤积性",
-        "term_key": "etiology_胆汁淤积性",
-        "or": 0.825,
-        "ci_low": 0.434,
-        "ci_high": 1.568,
-        "p_value": "0.556",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "病因：自身免疫性",
-        "term_key": "etiology_自身免疫性",
-        "or": 1.107,
-        "ci_low": 0.657,
-        "ci_high": 1.865,
-        "p_value": "0.703",
-        "n": 842
-      },
-      {
-        "model": "多变量调整",
-        "term": "病因：酒精性",
-        "term_key": "etiology_酒精性",
-        "or": 5.614,
-        "ci_low": 3.131,
-        "ci_high": 10.066,
-        "p_value": "<0.001",
-        "n": 842
-      }
-    ],
-    "adjusted_n": 842,
-    "adjustment": "年龄、性别、BMI、病因、MELD-Na、并发症（腹水、静脉曲张、肝性脑病、感染）和合并症（糖尿病、高血压、冠状动脉性心脏病）",
-    "variance_estimator": "常规模型标准误",
-    "status": "ok"
+      "primary_n": 588,
+      "primary_events": 399,
+      "adjustment": "主模型调整年龄、性别、CCI、Child-Pugh分级和CRP；BMI、腹水、病因不纳入",
+      "variance_estimator": "常规模型标准误",
+      "status": "ok"
+    }
   },
   "quality": {
-    "source_records": 892,
-    "source_patients": 651,
-    "excluded_age_ineligible": 6,
+    "source_records": 1208,
+    "source_patients": 867,
+    "excluded_age_ineligible": 12,
     "under_18": 2,
-    "missing_age": 4,
-    "missing_rfh_npt": 3,
-    "missing_meld_na": 22,
-    "missing_bmi": 19,
+    "missing_age": 10,
+    "missing_rfh_npt": 119,
+    "missing_medication_record": 1,
     "duplicate_records_removed": 0,
     "medication_parse_confidence": {
-      "high": 859,
-      "low": 12,
-      "medium": 12
+      "high": 1042,
+      "low": 18,
+      "medium": 16
     },
-    "manual_review_n": 24,
-    "meld_na_formula_checked": 861,
+    "manual_review_n": 34,
+    "meld_na_formula_checked": 1019,
     "meld_na_formula_mismatch": 0,
-    "ascites_n": 515,
-    "varices_n": 660,
-    "hepatic_encephalopathy_n": 88,
-    "infection_n": 97,
-    "diabetes_n": 220,
-    "hypertension_n": 253,
-    "coronary_heart_disease_n": 86
+    "missing_crp": 469,
+    "missing_child_pugh": 49,
+    "missing_cci": 15,
+    "missing_frailty": 9,
+    "child_pugh_grade_conflict": 21,
+    "red_marked_n": 9,
+    "cci_distribution": {
+      "0": 495,
+      "1": 332,
+      "2": 138,
+      "≥3": 96
+    },
+    "ascites_n": 633,
+    "hepatic_encephalopathy_n": 108,
+    "diabetes_n": 274,
+    "hypertension_n": 305
   }
 }
