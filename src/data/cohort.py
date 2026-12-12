@@ -90,6 +90,14 @@ def enrich_registry(df: pd.DataFrame, config: AnalysisConfig) -> pd.DataFrame:
     enriched["frailty_index_no_med_item"] = (score - item) / (config.frailty_index_items - 1)
     enriched["frailty_no_med_item"] = enriched["frailty_index_no_med_item"].ge(config.frailty_prefrail_cutoff).astype("boolean")
     enriched.loc[enriched["frailty_index_no_med_item"].isna(), "frailty_no_med_item"] = pd.NA
+    # Items 15 (medications) and 16 (comorbidity) overlap with the exposure and the comorbidity mediator.
+    if "frailty_item_comorbidity" in enriched:
+        # Item 16 is a comorbidity count (0-7 points), so the points are removed while the /36 denominator is kept:
+        # a conservative index that can only reclassify records towards non-frail.
+        comorb = enriched["frailty_item_comorbidity"].where(enriched["frailty_item_comorbidity"].between(0, 10))
+        enriched["frailty_index_core"] = (score - item - comorb) / config.frailty_index_items
+        enriched["frailty_core"] = enriched["frailty_index_core"].ge(config.frailty_prefrail_cutoff).astype("boolean")
+        enriched.loc[enriched["frailty_index_core"].isna(), "frailty_core"] = pd.NA
 
     enriched = pd.concat([enriched, child_pugh(enriched)], axis=1)
     enriched["crp_log2"] = np.log2(enriched["crp"].where(enriched["crp"] > 0))

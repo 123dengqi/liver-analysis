@@ -55,6 +55,7 @@ COLUMN_MAP = {
 # Questionnaire items carry their names only in the first (group) header row.
 GROUP_HEADER_MAP = {
     "15服药数量": "frailty_item_medications",
+    "16合并症": "frailty_item_comorbidity",
 }
 
 NUMERIC_COLUMNS = {
@@ -62,7 +63,7 @@ NUMERIC_COLUMNS = {
     "length_of_stay", "meld", "meld_na", "wbc", "hemoglobin",
     "albumin_g_l", "meld_na_sodium_clipped", "sodium", "etiology_viral", "etiology_alcohol", "etiology_autoimmune",
     "etiology_cholestatic", "etiology_other", "infection", "portal_hypertension",
-    "frailty_index_recorded", "frailty_score", "frailty_item_medications",
+    "frailty_index_recorded", "frailty_score", "frailty_item_medications", "frailty_item_comorbidity",
     "ctp_points_encephalopathy", "ctp_points_ascites", "ctp_points_bilirubin",
     "ctp_points_albumin", "ctp_points_inr", "ctp_score_recorded",
 }

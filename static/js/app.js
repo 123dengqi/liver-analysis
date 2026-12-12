@@ -9,6 +9,35 @@ const I18N = {
     tab_comparison: "分组比较",
     tab_model: "回归模型",
     tab_quality: "数据质量",
+    tab_mediation: "中介分析",
+    table_4: "表 4",
+    mediation_title: "共病（CCI）的中介作用",
+    mediation_unit_note: "基于全部住院记录预先计算，不随“分析单元”切换。",
+    mediation_primary: "主分析（A1）间接效应",
+    mediation_conclusion_title: "结论",
+    mediation_conclusion: "多重用药与共病无关联（a 路径不显著），经共病的间接效应接近 0，共病的中介作用不成立；共病更适合作为混杂因素调整。反向路径（共病→多重用药→结局）同样不成立。",
+    mediation_method: "方法：反事实框架中介分析（g-formula，对应 R mediation 包 ACME/ADE），结局模型含暴露×中介交互项，调整年龄、性别、Child-Pugh、log2(CRP)；以患者为单位 bootstrap 1000 次，百分位法 95%CI。效应为风险差（百分点）。",
+    mediation_paths_title: "路径系数（a：暴露→中介；b：中介→结局）",
+    mediation_missing: "中介分析结果尚未生成。",
+    dl_mediation: "中介分析结果",
+    med_col_model: "模型",
+    med_col_n: "n（患者）",
+    med_col_te: "总效应",
+    med_col_nde: "直接效应",
+    med_col_nie: "间接效应",
+    med_col_pm: "中介比例",
+    med_col_a: "a 路径",
+    med_col_b: "b 路径 OR",
+    med_col_int: "交互 P",
+    med_pp: "百分点",
+    med_poly: "多重用药",
+    med_comorb: "共病 CCI≥1",
+    med_cci: "CCI（连续）",
+    med_out_high_malnutrition_risk: "高营养不良风险",
+    med_out_frailty: "衰弱",
+    med_out_frailty_core: "衰弱（剔除服药、合并症条目）",
+    med_no_crp: "，不调整CRP",
+    med_diagram_note: "效应为风险差（百分点），95%CI",
     strategy_label: "分析单元",
     strategy_first: "首次住院记录",
     strategy_latest: "末次住院记录",
@@ -129,6 +158,35 @@ const I18N = {
     tab_comparison: "Comparison",
     tab_model: "Regression",
     tab_quality: "Data Quality",
+    tab_mediation: "Mediation",
+    table_4: "Table 4",
+    mediation_title: "Comorbidity (CCI) as a mediator",
+    mediation_unit_note: "Precomputed on all admissions; not affected by the analysis-unit selector.",
+    mediation_primary: "Primary analysis (A1) indirect effect",
+    mediation_conclusion_title: "Conclusion",
+    mediation_conclusion: "Polypharmacy was not associated with comorbidity (a path not significant); the indirect effect through comorbidity was close to zero, so mediation was not supported. Comorbidity is better treated as a confounder. The reverse path (comorbidity → polypharmacy → outcome) was not supported either.",
+    mediation_method: "Method: counterfactual mediation analysis (g-formula, equivalent to ACME/ADE in the R mediation package) with an exposure × mediator interaction, adjusted for age, sex, Child-Pugh class and log2(CRP); patient-level cluster bootstrap (1000 resamples), percentile 95% CI. Effects are risk differences (percentage points).",
+    mediation_paths_title: "Path coefficients (a: exposure → mediator; b: mediator → outcome)",
+    mediation_missing: "Mediation results have not been generated.",
+    dl_mediation: "Mediation results",
+    med_col_model: "Model",
+    med_col_n: "n (patients)",
+    med_col_te: "Total effect",
+    med_col_nde: "Direct effect",
+    med_col_nie: "Indirect effect",
+    med_col_pm: "Prop. mediated",
+    med_col_a: "a path",
+    med_col_b: "b path OR",
+    med_col_int: "Interaction P",
+    med_pp: "pp",
+    med_poly: "Polypharmacy",
+    med_comorb: "Comorbidity CCI≥1",
+    med_cci: "CCI (continuous)",
+    med_out_high_malnutrition_risk: "High malnutrition risk",
+    med_out_frailty: "Frailty",
+    med_out_frailty_core: "Frailty (excl. medication & comorbidity items)",
+    med_no_crp: ", without CRP",
+    med_diagram_note: "Risk differences (percentage points), 95% CI",
     strategy_label: "Analysis unit",
     strategy_first: "First admission",
     strategy_latest: "Latest admission",
@@ -245,6 +303,8 @@ const state = {
   data: null,
   activeTable: "polypharmacy",
   activeOutcome: "malnutrition",
+  mediationOutcome: "malnutrition",
+  mediation: null,
   strategy: "all",
   lang: "zh",
   activeView: "overview",
@@ -338,6 +398,7 @@ function setLanguage(lang) {
   state.lang = lang === "en" ? "en" : "zh";
   applyStaticI18n();
   loadDashboard(state.strategy);
+  if (state.mediation) renderMediation();
 }
 
 function renderAll() {
@@ -505,6 +566,76 @@ document.querySelectorAll(".segment[data-outcome]").forEach(button => button.add
   state.activeOutcome = button.dataset.outcome;
   if (state.data) renderModel();
 }));
+const MED_OUTCOMES = { malnutrition: ["high_malnutrition_risk"], frailty: ["frailty", "frailty_core"] };
+
+async function loadMediation() {
+  try {
+    const response = await fetch("/api/mediation");
+    if (!response.ok) throw new Error(String(response.status));
+    state.mediation = (await response.json()).rows;
+  } catch (error) {
+    state.mediation = [];
+  }
+  renderMediation();
+}
+
+function medLabel(row) {
+  const varName = name => name === "polypharmacy" ? tr("med_poly") : name === "comorbidity_cci" ? tr("med_cci") : tr("med_comorb");
+  const code = row.key.split("_")[0];
+  const noCrp = row.covariates.includes("crp_log2") ? "" : tr("med_no_crp");
+  return `${code} ${varName(row.exposure)} → ${varName(row.mediator)} → ${tr(`med_out_${row.outcome}`)}${noCrp}`;
+}
+
+const fmtP = p => p === null || p === undefined ? "—" : p < .001 ? "<0.001" : Number(p).toFixed(3);
+const pct = v => (v * 100).toFixed(2);
+const rdCell = (row, k) => `${pct(row[k])} (${pct(row[`${k}_ci_low`])}, ${pct(row[`${k}_ci_high`])})<br><small>${pLabel(fmtP(row[`${k}_p`]))}</small>`;
+
+function renderMediation() {
+  const rows = (state.mediation || []).filter(row => row.status === "ok" && MED_OUTCOMES[state.mediationOutcome].includes(row.outcome));
+  const empty = document.querySelector("#mediation-empty");
+  empty.hidden = rows.length > 0;
+  const effectHead = `<thead><tr><th>${tr("med_col_model")}</th><th>${tr("med_col_n")}</th><th>${tr("med_col_te")}</th><th>${tr("med_col_nde")}</th><th>${tr("med_col_nie")}</th><th>${tr("med_col_pm")}</th></tr></thead>`;
+  document.querySelector("#mediation-table").innerHTML = rows.length ? `${effectHead}<tbody>${rows.map(row => `<tr>
+    <td>${medLabel(row)}</td><td>${row.n} (${row.patients})</td>
+    <td>${rdCell(row, "te")}</td><td>${rdCell(row, "nde")}</td><td class="${row.nie_p < .05 ? "significant" : ""}">${rdCell(row, "nie")}</td>
+    <td>${(row.pm * 100).toFixed(1)}%</td></tr>`).join("")}</tbody>` : "";
+  const pathHead = `<thead><tr><th>${tr("med_col_model")}</th><th>${tr("med_col_a")}</th><th>P</th><th>${tr("med_col_b")}</th><th>P</th><th>${tr("med_col_int")}</th></tr></thead>`;
+  document.querySelector("#mediation-path-table").innerHTML = rows.length ? `${pathHead}<tbody>${rows.map(row => `<tr>
+    <td>${medLabel(row)}</td>
+    <td>${row.a_scale} ${row.a_path.toFixed(2)} (${row.a_ci_low.toFixed(2)}–${row.a_ci_high.toFixed(2)})</td><td>${fmtP(row.a_p)}</td>
+    <td>${row.b_path_or.toFixed(2)} (${row.b_ci_low.toFixed(2)}–${row.b_ci_high.toFixed(2)})</td><td>${fmtP(row.b_p)}</td>
+    <td>${fmtP(row.interaction_p)}</td></tr>`).join("")}</tbody>` : "";
+
+  const primary = rows.find(row => row.key.startsWith("A1_"));
+  document.querySelector("#mediation-primary").innerHTML = primary
+    ? `<span class="estimate">${pct(primary.nie)} ${tr("med_pp")}</span><span class="estimate-ci">95% CI ${pct(primary.nie_ci_low)}, ${pct(primary.nie_ci_high)} · ${pLabel(fmtP(primary.nie_p))} · ${tr("med_col_pm")} ${(primary.pm * 100).toFixed(1)}%</span>`
+    : "";
+  renderMediationDiagram(primary);
+}
+
+function renderMediationDiagram(row) {
+  const target = document.querySelector("#mediation-diagram");
+  if (!row) { target.innerHTML = ""; return; }
+  const box = (x, y, text) => `<rect x="${x - 110}" y="${y - 26}" width="220" height="52" rx="8" class="med-box"/><text x="${x}" y="${y + 5}" text-anchor="middle" class="med-box-text">${text}</text>`;
+  const arrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="med-arrow" marker-end="url(#med-head)"/>`;
+  const ci = (lo, hi) => `${lo.toFixed(2)}–${hi.toFixed(2)}`;
+  target.innerHTML = `<svg viewBox="0 0 900 330" role="img" aria-label="${tr("mediation_title")}">
+    <defs><marker id="med-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="med-head"/></marker></defs>
+    ${box(150, 250, tr("med_poly"))}${box(450, 70, tr("med_comorb"))}${box(750, 250, tr(`med_out_${row.outcome}`))}
+    ${arrow(200, 222, 395, 100)}${arrow(505, 100, 700, 222)}${arrow(262, 250, 636, 250)}
+    <text x="250" y="140" text-anchor="middle" class="med-label">a: OR ${row.a_path.toFixed(2)} (${ci(row.a_ci_low, row.a_ci_high)}), ${pLabel(fmtP(row.a_p))}</text>
+    <text x="650" y="140" text-anchor="middle" class="med-label">b: OR ${row.b_path_or.toFixed(2)} (${ci(row.b_ci_low, row.b_ci_high)}), ${pLabel(fmtP(row.b_p))}</text>
+    <text x="450" y="238" text-anchor="middle" class="med-label">${tr("med_col_nde")} ${pct(row.nde)} (${pct(row.nde_ci_low)}, ${pct(row.nde_ci_high)})</text>
+    <text x="450" y="285" text-anchor="middle" class="med-label">${tr("med_col_nie")} ${pct(row.nie)} (${pct(row.nie_ci_low)}, ${pct(row.nie_ci_high)}) · ${tr("med_col_pm")} ${(row.pm * 100).toFixed(1)}%</text>
+    <text x="450" y="318" text-anchor="middle" class="med-note">${tr("med_diagram_note")} · n=${row.n}</text>
+  </svg>`;
+}
+
+document.querySelectorAll(".segment[data-med-outcome]").forEach(button => button.addEventListener("click", () => {
+  activateSegment(".segment[data-med-outcome]", button);
+  state.mediationOutcome = button.dataset.medOutcome;
+  renderMediation();
+}));
 document.querySelectorAll(".lang-btn").forEach(button => button.addEventListener("click", () => {
   if (button.dataset.lang !== state.lang) setLanguage(button.dataset.lang);
 }));
@@ -513,7 +644,7 @@ document.querySelector("#strategy").addEventListener("change", event => loadDash
 document.querySelector("#retry").addEventListener("click", () => loadDashboard(state.strategy));
 
 function activateView(target, focusTab = false) {
-  const validTarget = ["overview", "comparison", "model", "quality"].includes(target) ? target : "overview";
+  const validTarget = ["overview", "comparison", "model", "mediation", "quality"].includes(target) ? target : "overview";
   state.activeView = validTarget;
   document.querySelectorAll(".tab").forEach(el => {
     const active = el.dataset.target === validTarget;
@@ -549,3 +680,4 @@ document.querySelector("#strategy").value = initialStrategy;
 applyStaticI18n();
 activateView(initialView);
 loadDashboard(initialStrategy);
+loadMediation();

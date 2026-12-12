@@ -365,3 +365,11 @@ tr.row-divider td { border-top: 2px solid var(--line-strong); }
   .download-actions a { flex: 1 1 calc(50% - 7px); text-align: center; }
   .loading { left: 12px; right: 12px; bottom: 12px; justify-content: center; }
 }
+
+.med-box { fill: var(--surface, #fff); stroke: currentColor; stroke-width: 1.5; }
+.med-box-text { font-size: 20px; font-weight: 600; fill: currentColor; }
+.med-arrow { stroke: currentColor; stroke-width: 2; }
+.med-head { fill: currentColor; }
+.med-label { font-size: 16px; fill: currentColor; }
+.med-note { font-size: 14px; fill: currentColor; opacity: .65; }
+#mediation-table small { opacity: .7; }

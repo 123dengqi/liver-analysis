@@ -20,6 +20,7 @@
       <button class="tab active" data-target="overview" role="tab" aria-selected="true" aria-controls="overview" data-i18n="tab_overview">研究概览</button>
       <button class="tab" data-target="comparison" role="tab" aria-selected="false" aria-controls="comparison" data-i18n="tab_comparison">分组比较</button>
       <button class="tab" data-target="model" role="tab" aria-selected="false" aria-controls="model" data-i18n="tab_model">回归模型</button>
+      <button class="tab" data-target="mediation" role="tab" aria-selected="false" aria-controls="mediation" data-i18n="tab_mediation">中介分析</button>
       <button class="tab" data-target="quality" role="tab" aria-selected="false" aria-controls="quality" data-i18n="tab_quality">数据质量</button>
     </nav>
     <div class="topbar-controls">
@@ -108,6 +109,31 @@
       <div class="table-wrap compact"><table id="full-model-table"></table></div>
     </section>
 
+    <section id="mediation" class="view">
+      <div class="section-title"><div><p class="eyebrow" data-i18n="table_4">表 4</p><h2 data-i18n="mediation_title">共病（CCI）的中介作用</h2></div><p data-i18n="mediation_unit_note">基于全部住院记录预先计算，不随“分析单元”切换。</p></div>
+      <div class="table-tools">
+        <div class="segmented" role="tablist" data-i18n-aria="outcome_label" aria-label="结局">
+          <button class="segment active" data-med-outcome="malnutrition" role="tab" aria-selected="true" data-i18n="segment_outcome_malnutrition">结局：高营养不良风险</button>
+          <button class="segment" data-med-outcome="frailty" role="tab" aria-selected="false" data-i18n="segment_outcome_frailty">结局：衰弱</button>
+        </div>
+      </div>
+      <div class="model-layout">
+        <article class="panel forest-panel"><div id="mediation-diagram" class="forest"></div></article>
+        <aside class="interpretation">
+          <p class="eyebrow" data-i18n="mediation_primary">主分析（A1）间接效应</p>
+          <div id="mediation-primary"></div>
+          <div class="rule"></div>
+          <h3 data-i18n="mediation_conclusion_title">结论</h3>
+          <p data-i18n="mediation_conclusion">多重用药与共病无关联（a 路径不显著），经共病的间接效应接近 0，共病的中介作用不成立；共病更适合作为混杂因素调整。反向路径（共病→多重用药→结局）同样不成立。</p>
+          <p data-i18n="mediation_method">方法：反事实框架中介分析（g-formula，对应 R mediation 包 ACME/ADE），结局模型含暴露×中介交互项，调整年龄、性别、Child-Pugh、log2(CRP)；以患者为单位 bootstrap 1000 次，百分位法 95%CI。效应为风险差（百分点）。</p>
+        </aside>
+      </div>
+      <div class="table-wrap compact"><table id="mediation-table"></table></div>
+      <h3 class="subtable-title" data-i18n="mediation_paths_title">路径系数</h3>
+      <div class="table-wrap compact"><table id="mediation-path-table"></table></div>
+      <p id="mediation-empty" class="empty-state" hidden data-i18n="mediation_missing">中介分析结果尚未生成。</p>
+    </section>
+
     <section id="quality" class="view">
       <div class="section-title"><div><p class="eyebrow" data-i18n="quality_eyebrow">数据审计</p><h2 data-i18n="quality_title">数据质量与可复核输出</h2></div></div>
       <div id="quality-grid" class="quality-grid"></div>
@@ -123,6 +149,7 @@
           <a href="/downloads/logistic_regression.csv" data-i18n="dl_logistic">回归结果</a>
           <a href="/downloads/logistic_full_model.csv" data-i18n="dl_full_model">主模型全部变量</a>
           <a href="/downloads/comorbidity_extraction.csv" data-i18n="dl_comorbidity">CCI抽取表</a>
+          <a href="/downloads/mediation_results.csv" data-i18n="dl_mediation">中介分析结果</a>
         </div>
       </div>
       <details class="method-warning"><summary data-i18n="warning_summary">解释边界与使用提示</summary><p data-i18n="warning_body">本研究为回顾性观察性分析，回归结果表示关联而非因果。药物数量由出院带药自由文本自动解析，低/中置信度记录应在论文定稿前人工核对。</p></details>

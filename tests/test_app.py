@@ -47,3 +47,12 @@ def test_frontend_contains_interaction_controls():
     assert response.status_code == 200
     for marker in ("table-search", "strategy-feedback", "retry", "aria-selected", "skip-link", "lang-btn"):
         assert marker in html
+
+
+def test_mediation_endpoint():
+    app = create_app()
+    payload = app.test_client().get("/api/mediation").get_json()
+    keys = {row["key"] for row in payload["rows"]}
+    assert {"A1_high_malnutrition_risk", "A1_frailty", "B1_frailty"} <= keys
+    assert all(row["status"] == "ok" for row in payload["rows"])
+    assert app.test_client().get("/downloads/mediation_results.csv").status_code == 200

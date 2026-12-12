@@ -56,3 +56,4 @@ python run.py
 - `logistic_full_model.csv`：主模型（模型5）全部变量的OR。
 - `dashboard_first/latest/all.json`：三种分析单元口径的完整前端数据。
 - `主分析摘要.md`：可直接核对的中文结果与统计解释。
+- `共病中介分析结果.md` / `mediation_results.csv`：共病（CCI）中介分析（`python scripts/run_mediation.py`），说明见 `docs/共病中介分析说明.md`。
